@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Public Toilet Nearby And Cleanliness App</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+
+  <meta name="theme-color" content="#1769e0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="description" content="Find nearby public toilets and rate their cleanliness.">
+</head>
+
+<body>
+
+<header>
+  <h1>🚻 Public Toilet Cleanliness</h1>
+  <p>Find clean toilets near you</p>
+</header>
+
+<div class="search">
+  <input
+    type="text"
+    id="search"
+    placeholder="🔍 Search toilet location..."
+    oninput="searchToilet()">
+</div>
+
+<div class="nearby">
+  <button onclick="findNearbyToilets()">
+    📍 Find Toilets Near Me
+  </button>
+</div>
+
+<div class="container">
+  <h2>Nearby Toilets</h2>
+
+  <div id="toiletList">
+
+    <div class="toilet">
+      <h3>🚻 City Public Toilet</h3>
+      <p>📍 Connaught Place, Delhi</p>
+      <p>⭐ 4.5 Rating</p>
+      <span class="tag">Clean & Free</span>
+
+      <br>
+      <button onclick="showDetails('Connaught Place, Delhi')">
+        View Details
+      </button>
+
+      <div class="rating-section">
+        <p><b>Rate Cleanliness:</b></p>
+        <div class="stars">
+          <span onclick="rateToilet(this,1)">★</span>
+          <span onclick="rateToilet(this,2)">★</span>
+          <span onclick="rateToilet(this,3)">★</span>
+          <span onclick="rateToilet(this,4)">★</span>
+          <span onclick="rateToilet(this,5)">★</span>
+        </div>
+        <p class="rating-message">Tap a star to rate!</p>
+      </div>
+    </div>
+
+    <div class="toilet">
+      <h3><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7mPMSgFUqw3cjJ7exI9RhVDJWbyi2B0zn5MNDEg105g&s=10" alt="Toilet Icon"
+         width="35" height="35"> Pink Toilet</h3>
+      <p>📍 Noida</p>
+      <p>⭐ 4.4 Rating</p>
+      <span class="tag">Only Ladies</span>
+
+      <br>
+      <button onclick="showDetails('Noida')">
+        View Details
+      </button>
+
+      <div class="rating-section">
+        <p><b>Rate Cleanliness:</b></p>
+        <div class="stars">
+          <span onclick="rateToilet(this,1)">★</span>
+          <span onclick="rateToilet(this,2)">★</span>
+          <span onclick="rateToilet(this,3)">★</span>
+          <span onclick="rateToilet(this,4)">★</span>
+          <span onclick="rateToilet(this,5)">★</span>
+        </div>
+        <p class="rating-message">Tap a star to rate!</p>
+      </div>
+    </div>
+
+    <div class="toilet">
+      <h3>🚻 Sulabh Sauchalaya</h3>
+      <p>📍 Vasant Kunj, Delhi</p>
+      <p>⭐ 3.6 Rating</p>
+      <span class="tag">Clean & Free</span>
+
+      <br>
+      <button onclick="showDetails('Vasant Kunj, Delhi')">
+        View Details
+      </button>
+
+      <div class="rating-section">
+        <p><b>Rate Cleanliness:</b></p>
+        <div class="stars">
+          <span onclick="rateToilet(this,1)">★</span>
+          <span onclick="rateToilet(this,2)">★</span>
+          <span onclick="rateToilet(this,3)">★</span>
+          <span onclick="rateToilet(this,4)">★</span>
+          <span onclick="rateToilet(this,5)">★</span>
+        </div>
+        <p class="rating-message">Tap a star to rate!</p>
+      </div>
+    </div>
+
+    <div class="toilet">
+      <h3>🚻 City Lavatory</h3>
+      <p>📍 Samayapur Badli, Delhi</p>
+      <p>⭐ 3.4 Rating</p>
+      <span class="tag">Paid</span>
+
+      <br>
+      <button onclick="showDetails('Samayapur Badli, Delhi')">
+        View Details
+      </button>
+
+      <div class="rating-section">
+        <p><b>Rate Cleanliness:</b></p>
+        <div class="stars">
+          <span onclick="rateToilet(this,1)">★</span>
+          <span onclick="rateToilet(this,2)">★</span>
+          <span onclick="rateToilet(this,3)">★</span>
+          <span onclick="rateToilet(this,4)">★</span>
+          <span onclick="rateToilet(this,5)">★</span>
+        </div>
+        <p class="rating-message">Tap a star to rate!</p>
+      </div>
+    </div>
+
+    <div class="toilet">
+      <h3>🚻 Local Toilet</h3>
+      <p>📍 Seelampur, Delhi</p>
+      <p>⭐ 2.8 Rating</p>
+      <span class="tag">Clean & Free</span>
+
+      <br>
+      <button onclick="showDetails('Seelampur, Delhi')">
+        View Details
+      </button>
+
+      <div class="rating-section">
+        <p><b>Rate Cleanliness:</b></p>
+        <div class="stars">
+          <span onclick="rateToilet(this,1)">★</span>
+          <span onclick="rateToilet(this,2)">★</span>
+          <span onclick="rateToilet(this,3)">★</span>
+          <span onclick="rateToilet(this,4)">★</span>
+          <span onclick="rateToilet(this,5)">★</span>
+        </div>
+        <p class="rating-message">Tap a star to rate!</p>
+      </div>
+    </div>
+
+    <div class="toilet">
+      <h3>🚻 Metro Station Toilet</h3>
+      <p>📍 Rajiv Chowk Metro Station</p>
+      <p>⭐ 4.2 Rating</p>
+      <span class="tag">Paid Facility</span>
+
+      <br>
+      <button onclick="showDetails('Rajiv Chowk Metro Station')">
+        View Details
+      </button>
+
+      <div class="rating-section">
+        <p><b>Rate Cleanliness:</b></p>
+        <div class="stars">
+          <span onclick="rateToilet(this,1)">★</span>
+          <span onclick="rateToilet(this,2)">★</span>
+          <span onclick="rateToilet(this,3)">★</span>
+          <span onclick="rateToilet(this,4)">★</span>
+          <span onclick="rateToilet(this,5)">★</span>
+        </div>
+        <p class="rating-message">Tap a star to rate!</p>
+      </div>
+    </div>
+
+    <div class="toilet">
+      <h3>🚻 Shopping Mall Toilet</h3>
+      <p>📍 Select Citywalk, Delhi</p>
+      <p>⭐ 4.8 Rating</p>
+      <span class="tag">Free & Clean</span>
+
+      <br>
+      <button onclick="showDetails('Select Citywalk, Delhi')">
+        View Details
+      </button>
+
+      <div class="rating-section">
+        <p><b>Rate Cleanliness:</b></p>
+        <div class="stars">
+          <span onclick="rateToilet(this,1)">★</span>
+          <span onclick="rateToilet(this,2)">★</span>
+          <span onclick="rateToilet(this,3)">★</span>
+          <span onclick="rateToilet(this,4)">★</span>
+          <span onclick="rateToilet(this,5)">★</span>
+        </div>
+        <p class="rating-message">Tap a star to rate!</p>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="empty" id="empty">No toilets found!</p>
+</div>
+
+<footer>
+  © 2026 Toilet Finder App
+</footer>
+
+<script src="script.js">
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js")
+    .then(() => console.log("App ready!"))
+    .catch(error => console.log(error));
+}
+</script>
+
+</body>
+</html>
